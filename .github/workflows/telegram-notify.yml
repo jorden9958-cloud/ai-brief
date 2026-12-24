@@ -1,0 +1,174 @@
+name: Telegram briefing notification
+
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Test notification, or privately discover your chat ID'
+        type: choice
+        required: true
+        default: test
+        options:
+          - test
+          - discover_chat_id
+      pairing_code:
+        description: 'Only for discovery: the exact fresh AI-PAIR-... code you sent your bot'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Verify public briefing and notify Telegram
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+
+          repo = "jorden9958-cloud/ai-brief"
+          site = "https://jorden9958-cloud.github.io/ai-brief/"
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          name = os.environ["GITHUB_EVENT_NAME"]
+
+          def fail(message):
+              print("Telegram notification: " + message)
+              sys.exit(1)
+
+          def tg(method, payload):
+              if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+                  fail("set a valid TELEGRAM_BOT_TOKEN repository secret.")
+              request = Request(
+                  "https://api.telegram.org/bot" + token + "/" + method,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              try:
+                  with urlopen(request, timeout=20) as response:
+                      result = json.load(response)
+              except HTTPError as exc:
+                  fail("Telegram returned HTTP " + str(exc.code) + "; verify bot, chat, and permissions.")
+              except (URLError, TimeoutError, ValueError, OSError):
+                  fail("Telegram request outcome uncertain; check Telegram before retrying.")
+              if not result.get("ok"):
+                  fail("Telegram did not confirm success; check configuration.")
+              return result["result"]
+
+          def send(recipient, message):
+              result = tg("sendMessage", {"chat_id": recipient, "text": message,
+                                         "link_preview_options": {"is_disabled": True}})
+              if not isinstance(result, dict) or "message_id" not in result:
+                  fail("Telegram did not return a message ID; check delivery before retrying.")
+              print("Telegram confirmed delivery.")
+
+          if name == "workflow_dispatch":
+              mode = event.get("inputs", {}).get("mode", "test")
+              if mode == "discover_chat_id":
+                  code = event.get("inputs", {}).get("pairing_code", "").strip()
+                  if not re.fullmatch(r"AI-PAIR-[A-Za-z0-9]{8,40}", code):
+                      fail("create a fresh AI-PAIR- code with 8–40 letters/digits, send it privately to your bot, and enter that exact code.")
+                  if tg("getWebhookInfo", {}).get("url"):
+                      fail("this bot already uses a webhook; no changes made. Obtain your chat ID from the existing integration.")
+                  updates = tg("getUpdates", {"limit": 100, "timeout": 0})
+                  matches = {str(msg["chat"]["id"]) for update in updates
+                             if (msg := update.get("message", {})).get("text") == code
+                             and msg.get("chat", {}).get("type") == "private"}
+                  if len(matches) != 1:
+                      fail("no unique matching private chat; send a new pairing code and retry discovery.")
+                  recipient = matches.pop()
+                  send(recipient, "AI简报机器人配对成功。你的 Chat ID：" + recipient +
+                       "\n请将此 ID 保存为 GitHub 仓库的 TELEGRAM_CHAT_ID secret。")
+              elif mode == "test":
+                  if not re.fullmatch(r"-?[0-9]+", chat):
+                      fail("set TELEGRAM_CHAT_ID to the confirmed numeric chat ID.")
+                  send(chat, "【AI简报】Telegram 测试通知成功。\n简报网站：" + site)
+              else:
+                  fail("unsupported manual mode.")
+              sys.exit(0)
+
+          if name != "push":
+              sys.exit(0)
+          if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
+              fail("automatic resend blocked to avoid duplicate notifications. Check Telegram first.")
+          before, after = event.get("before", ""), event.get("after", "")
+          if not re.fullmatch(r"[0-9a-f]{40}", before) or before == "0" * 40:
+              fail("previous commit could not be established.")
+          if not re.fullmatch(r"[0-9a-f]{40}", after):
+              fail("new commit could not be established.")
+
+          def read_public(url):
+              with urlopen(Request(url, headers={"User-Agent": "AI-Brief-Notification"}), timeout=15) as response:
+                  return response.read().decode("utf-8")
+
+          def raw(commit, path):
+              return read_public("https://raw.githubusercontent.com/" + repo + "/" + commit + "/" + path)
+
+          def articles(text):
+              result = {}
+              pattern = r'<article\b[^>]*\bid=["\x27]edition-(\d{4}-\d{2}-\d{2})["\x27][^>]*>.*?</article\s*>'
+              for match in re.finditer(pattern, text, re.S | re.I):
+                  if match.group(1) in result:
+                      fail("duplicate edition date in index; not sending.")
+                  result[match.group(1)] = match.group(0)
+              return result
+
+          def formal(article):
+              badge = re.search(r'<div\s+class=["\x27]badge["\x27][^>]*>(.*?)</div>', article, re.S)
+              if not badge:
+                  return False
+              label = re.sub(r"<[^>]+>", "", badge.group(1))
+              return "正式版" in label and not any(x in label for x in ("非正式", "补核", "部分", "预览"))
+
+          try:
+              old, new = articles(raw(before, "index.html")), articles(raw(after, "index.html"))
+          except (HTTPError, URLError, TimeoutError, ValueError, OSError):
+              fail("could not verify previous/new repository index.")
+          dates = [d for d in sorted(new, reverse=True)
+                   if formal(new[d]) and (d not in old or not formal(old[d]))]
+          if not dates:
+              print("No new formal briefing; no notification.")
+              sys.exit(0)
+          if not re.fullmatch(r"-?[0-9]+", chat):
+              fail("TELEGRAM_CHAT_ID is not configured as a numeric chat ID.")
+          if not token:
+              fail("TELEGRAM_BOT_TOKEN is not configured.")
+          for date in dates:
+              try:
+                  md = raw(after, "brief-" + date + ".md")
+              except (HTTPError, URLError, TimeoutError, ValueError, OSError):
+                  fail("formal Markdown missing for " + date + "; not sending.")
+              if date not in md or len(md.strip()) < 500:
+                  fail("formal Markdown did not pass basic verification for " + date + ".")
+          # Wait for the exact newly published article, not merely a successful commit.
+          # If Pages is unavailable or stale, do not send a false publication notice.
+          for attempt in range(18):
+              try:
+                  live = articles(read_public(site + "?check=" + after + "-" + str(attempt)))
+                  if all(d in live and live[d] == new[d] for d in dates):
+                      break
+              except (HTTPError, URLError, TimeoutError, ValueError, OSError):
+                  pass
+              time.sleep(15)
+          else:
+              fail("GitHub Pages has not served the new briefing yet; no notification sent.")
+          for date in dates:
+              send(chat, "【全球 AI 产业与投资简报】\n" + date +
+                   " 正式版已发布。\n查看全文：" + site + "#edition-" + date)
+          PY
