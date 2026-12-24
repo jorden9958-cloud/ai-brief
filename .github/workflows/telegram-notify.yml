@@ -84,9 +84,19 @@ jobs:
                   code = event.get("inputs", {}).get("pairing_code", "").strip()
                   if not re.fullmatch(r"AI-PAIR-[A-Za-z0-9]{8,40}", code):
                       fail("create a fresh AI-PAIR- code with 8–40 letters/digits, send it privately to your bot, and enter that exact code.")
+                  bot = tg("getMe", {})
+                  username = str(bot.get("username", ""))
+                  if not re.fullmatch(r"[A-Za-z0-9_]+", username):
+                      fail("could not verify bot username.")
+                  print("Connected bot: @" + username)
+                  if username.lower() != "jorden_ai_brief_bot":
+                      fail("the configured token belongs to a different bot; update TELEGRAM_BOT_TOKEN.")
                   if tg("getWebhookInfo", {}).get("url"):
                       fail("this bot already uses a webhook; no changes made. Obtain your chat ID from the existing integration.")
                   updates = tg("getUpdates", {"limit": 100, "timeout": 0})
+                  print("Pending updates: " + str(len(updates)))
+                  print("Private text messages: " + str(sum(1 for u in updates if isinstance(u.get("message", {}).get("text"), str) and u.get("message", {}).get("chat", {}).get("type") == "private")))
+                  print("Exact text matches: " + str(sum(1 for u in updates if u.get("message", {}).get("text") == code)))
                   matches = {str(msg["chat"]["id"]) for update in updates
                              if (msg := update.get("message", {})).get("text") == code
                              and msg.get("chat", {}).get("type") == "private"}
