@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行业台账｜全球 AI 产业与投资简报</title>
+<meta name="description" content="追踪 AI 改变世界的速度与规模：每日轻刊、每周综合、行业台账。">
+<style>
+:root{color-scheme:light;--ink:#16283c;--muted:#5d7186;--bg:#eef2f6;--card:#fff;--line:#dde6ee;
+--navy:#12263f;--accent:#1d5fb8;--green:#0e7c4a;--red:#c0392b;--amber:#b7791f;--gray:#71879c;
+--purple:#6c3fb5;--teal:#0e7c86}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+header{background:linear-gradient(135deg,#0d1f33,#1d4a7a);color:#fff;padding:32px 20px 24px}
+header .wrap{max-width:920px;margin:auto}
+header h1{font-size:29px;margin:0 0 6px;letter-spacing:.5px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#b9d2ea;font-size:14.5px}
+header .latest{display:inline-block;margin-top:13px;background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:13.5px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);padding:10px 16px}
+nav .wrap{max-width:920px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{padding:5px 13px;border-radius:999px;background:#e8f0f8;color:var(--accent);
+font-size:14px;text-decoration:none;font-weight:600}
+nav a:hover{background:#d7e6f5}
+main{max-width:920px;margin:22px auto 10px;padding:0 16px}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:26px 30px;margin-bottom:22px;box-shadow:0 2px 10px rgba(18,38,63,.05);overflow-wrap:anywhere}
+.edition-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.edition-head h2{font-size:23px;margin:0}
+.edition-tag{background:#e8f0f8;color:var(--accent);font-size:13px;font-weight:700;
+padding:3px 11px;border-radius:999px}
+.market{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 8px}
+.metric{background:#f6f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metric .name{font-size:12.5px;color:var(--muted);font-weight:600}
+.metric .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.metric .chg{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.down{color:var(--red)}
+.qqq-pos{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.qqq-pos span{background:#fdf6e9;border:1px solid #f0dfba;color:#7a5a14;border-radius:9px;
+padding:5px 12px;font-size:14px;font-weight:600}
+.qqq-pos span b{font-variant-numeric:tabular-nums}
+.market-note{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.cat{margin-top:26px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-head .bar{width:5px;height:22px;border-radius:3px}
+.cat-head h3{font-size:19px;margin:0}
+.cat-head .count{font-size:13px;color:var(--muted);background:#eef3f8;border-radius:999px;padding:1px 10px}
+.cat-policy .bar{background:var(--purple)}.cat-company .bar{background:var(--accent)}
+.cat-data .bar{background:var(--teal)}.cat-watch .bar{background:var(--navy)}
+.item{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;
+padding:15px 18px 13px;margin-bottom:12px;background:#fcfdfe}
+.item.lv1{border-left-color:var(--green)}.item.lv2{border-left-color:var(--amber)}
+.item.lv3{border-left-color:var(--gray)}.item.lvdata{border-left-color:var(--teal)}
+.item-head{display:flex;gap:9px;align-items:flex-start}
+.chip{flex:none;font-size:12.5px;font-weight:800;color:#fff;border-radius:7px;padding:2px 9px;margin-top:3px}
+.chip.lv1{background:var(--green)}.chip.lv2{background:var(--amber)}
+.chip.lv3{background:var(--gray)}.chip.lvdata{background:var(--teal)}
+.item-title{font-size:17.5px;font-weight:750;line-height:1.55}
+.impact{margin:8px 0 0;background:#f2f7fd;border-radius:9px;padding:8px 13px;
+font-size:15px;color:#274b73}
+.impact b{color:var(--accent)}
+.expand{margin:10px 0 2px;color:#33475e;font-size:15.5px}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);font-size:15.5px}
+.watch li:last-child{border-bottom:none}
+.watch li::before{content:"";position:absolute;left:6px;top:19px;width:8px;height:8px;
+border-radius:50%;background:var(--accent)}
+.watch b{color:var(--navy)}
+.ed-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px;
+box-shadow:0 2px 10px rgba(18,38,63,.05)}
+.ed-card:hover{border-color:#b9d2ea}
+.ed-card .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ed-card .date{font-size:20px;font-weight:800;color:var(--navy)}
+.ed-card .mkt{color:var(--muted);font-size:14px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.ed-card ul{list-style:none;margin:0;padding:0}
+.ed-card li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}
+.ed-card .more{color:var(--accent);font-weight:700;font-size:14px;margin-top:10px}
+.ledger h3{font-size:18px;margin:22px 0 8px}
+.table-wrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--navy);white-space:nowrap}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--navy)}
+tr:last-child td{border-bottom:none}
+.note{color:var(--muted);font-size:13.5px}
+.legacy .badge{background:#eef3f8;border-radius:7px;padding:5px 11px;font-size:13px;
+color:var(--accent);font-weight:700;display:inline-block;margin-bottom:8px}
+.legacy h2{font-size:22px;line-height:1.45}.legacy h3{font-size:18px;margin-top:24px}
+.legacy p{margin:10px 0}.legacy .bullet{padding-left:8px}
+a{color:var(--accent);text-underline-offset:3px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:12.5px}
+@media(max-width:700px){body{font-size:16px}header h1{font-size:24px}
+article,.panel{padding:20px 16px}.market{grid-template-columns:repeat(2,1fr)}
+.metric .val{font-size:19px}.item-title{font-size:16.5px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1><a href="index.html">全球 AI 产业与投资简报</a></h1>
+<p>追踪 AI 改变世界的速度与规模 · 双聚合源交叉验证 · 行业台账</p>
+<span class="latest">最新一期：2026-12-29 每日轻刊</span></div></header>
+<nav><div class="wrap"><a href="index.html">全部期次</a><a href="ledger.html">行业台账</a></div></nav>
+<main>
+<article class="ledger"><div class="edition-head"><h2>AI 行业台账</h2><span class="edition-tag">基线 2026-12-29 · 单位：亿美元</span></div><p class="note">实际投入＝已发生 capex；实际收入＝AI 相关收入；拟定投入＝capex 指引/合同承诺；拟定收入＝订单积压/合同/收入目标。每数来源与日期见仓库 ledger.md；「待补」为公司不披露。行业四总数不可简单相加：OpenAI、Anthropic 的算力承诺正是云厂商 backlog 来源，买卖双方重复计算。</p><h3>微软阵营</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Microsoft</td><td>Q1 capex 452（含融资租赁 74；现金购置 PP&amp;E 394）</td><td>Azure Q1 收入 331.65（+48%）；Microsoft Cloud 639</td><td>2026 日历年 capex 约 1,700，12 月季单季指引 &gt;500；未开工数据中心租赁承诺 3,646</td><td>商业 RPO 6,770（+73%，约 30% 未来 12 个月确认）</td></tr><tr><td>OpenAI</td><td>待补（capex 未披露；2026 年预计现金消耗约 450，The Information 2026-12-01，非 capex 口径）</td><td>2026 年收入约 350（The Information，2026-12-01）；11 月底年化约 500（WSJ，2026-12-03）</td><td>至 2030 年算力支出计划约 7,500（WSJ/The Information，2026-12）；其中 Oracle 约 3,000、微软 Azure 2,500、AWS 约 1,380、CoreWeave 至多 224</td><td>2027 年收入目标约 1,050（对投资者口径，The Information，2026-12-23）</td></tr></table></div><h3>谷歌阵营</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Alphabet/Google</td><td>Q3 capex 514（前三季约 1,320）</td><td>Google Cloud Q3 收入 307（+103%）</td><td>2026 全年 capex 指引 1,950–2,050，2027 年预计显著增加</td><td>Cloud backlog 5,608（约 55% 预计 24 个月内确认）</td></tr><tr><td>Anthropic</td><td>2026 年前三季算力与基础设施费用 188.1（费用口径，非 capex；招股书 2026-11-10 修订版）</td><td>Q3 收入 169.6；10 月底年化 run-rate 约 810（招股书）</td><td>采购承诺与租赁合计约 9,009，其中未来 12 个月到期约 707、2030 年底前约 4,516（招股书）</td><td>客户已签合同收入约 138，约 103.5 预计未来 12 个月确认（招股书）</td></tr></table></div><h3>亚马逊阵营</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Amazon</td><td>Q3 现金 capex 759（前三季已花 1,722）</td><td>AWS Q3 收入 460（+39.3%，年化 run-rate 1,840）</td><td>2026 全年现金 capex 约 2,200，2027 年预计显著更多</td><td>AWS backlog 5,780（同比三位数增长）</td></tr></table></div><h3>Meta（独立）</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Meta</td><td>Q3 capex 349.1（含融资租赁本金）</td><td>无 AI 收入单列；代理数：AI 广告工具 Advantage+ 年化 run-rate &gt;750（Q2 2026 电话会，Q3 未更新）；Q3 总收入 646</td><td>2026 全年 capex 指引 1,350–1,450（含融资租赁本金）</td><td>Q4 总收入指引 730–760（总收入口径，非 AI、非 backlog）</td></tr></table></div><h3>苹果（独立）</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Apple</td><td>FY26 capex 约 90（同比降 29%）；同期研发 458</td><td>待补（不披露 AI 收入；Q4 总收入 1,145、服务 316，非 AI 口径）</td><td>美国创新与先进制造四年承诺 6,000（非纯 AI，含大量原计划支出）</td><td>待补（无 backlog 披露）</td></tr></table></div><h3>芯片供应链</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>NVIDIA</td><td>Q3 购置 PP&amp;E 及无形资产 44.22（前三季 88.56）</td><td>数据中心 Q3 收入 1,076（+110%）</td><td>供应承诺 3,900＋云服务与数据中心租赁承诺 1,020，未来承诺合计约 5,180（CFO Commentary，2026-11-17）</td><td>Q4 FY27 总收入指引 1,300±3%（未披露 backlog）</td></tr><tr><td>AMD</td><td>Q3 capex 6.48（前三季 18.45）</td><td>数据中心 Q3 收入 85.5（+97%）</td><td>云算力兜底 62、待转数据中心租赁 133、伙伴租赁/债务担保 85、投资承诺至多 51（10-Q，2026-11-04）；承诺向 Anthropic 投入至多 50 股权</td><td>Q4 总收入指引约 170；Meta 6GW 协议约 600/5 年（2026-02 宣布）；OpenAI、Meta 各至多 6GW、Anthropic 至多 2GW</td></tr><tr><td>Broadcom</td><td>Q4 capex 9.45（FY26 全年约 20）</td><td>AI 半导体 Q4 收入 223（+245%）；FY26 全年 AI 收入 580</td><td>Q1 FY27 capex 指引 14；客户残值担保敞口预计 FY27 年末约 500（或有敞口）</td><td>backlog（RPO）约 1,860；FY27 AI 收入指引上调至 1,250</td></tr><tr><td>TSMC 台积电</td><td>Q3 capex 138.4（2026 年前三季 406.4）</td><td>HPC（含 AI 加速器）占收入 68%，Q3 总收入 467.2，推算 HPC 约 318（占比推算，公司不单列 AI 收入）</td><td>2026 年资本预算 600–640（维持不变）</td><td>Q4 总收入指引 523–543（总收入口径，无 backlog 披露）</td></tr></table></div><h3>算力租赁</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Oracle</td><td>Q2 capex 308.2</td><td>云基础设施（OCI）Q2 收入 100（+146%）；云总收入 143</td><td>FY27 全年 capex 指引 900–950（净现金支出约 700）</td><td>RPO 6,380（同比 +1,150，环比 -260）</td></tr><tr><td>CoreWeave</td><td>Q3 capex 145（公司口径；现金购置 PP&amp;E 94.41）</td><td>Q3 收入 36.61（+168%）</td><td>2026 全年 capex 指引 370–390</td><td>收入 backlog 约 1,325；2026 年末年化 run-rate 指引 200–210</td></tr></table></div><h3>软银（单列）</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>SoftBank</td><td>累计投入 OpenAI 约 646（截至 2026-10-01，持股约 13%）</td><td>待补（控股型公司，不披露 AI 业务收入）</td><td>Stargate 计划 5,000/10GW（软银承担融资责任、OpenAI 运营，非软银独家 capex）</td><td>待补（无订单积压或 AI 收入目标披露）</td></tr></table></div><h3>行业四总数口径说明</h3><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr></table></div></article>
+</main>
+<footer>来源随正文标注 · 内容仅供产业研究参考，不构成投资建议</footer>
+</body></html>

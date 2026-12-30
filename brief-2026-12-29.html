@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 每日轻刊｜全球 AI 产业与投资简报</title>
+<meta name="description" content="追踪 AI 改变世界的速度与规模：每日轻刊、每周综合、行业台账。">
+<style>
+:root{color-scheme:light;--ink:#16283c;--muted:#5d7186;--bg:#eef2f6;--card:#fff;--line:#dde6ee;
+--navy:#12263f;--accent:#1d5fb8;--green:#0e7c4a;--red:#c0392b;--amber:#b7791f;--gray:#71879c;
+--purple:#6c3fb5;--teal:#0e7c86}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+header{background:linear-gradient(135deg,#0d1f33,#1d4a7a);color:#fff;padding:32px 20px 24px}
+header .wrap{max-width:920px;margin:auto}
+header h1{font-size:29px;margin:0 0 6px;letter-spacing:.5px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#b9d2ea;font-size:14.5px}
+header .latest{display:inline-block;margin-top:13px;background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:13.5px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);padding:10px 16px}
+nav .wrap{max-width:920px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{padding:5px 13px;border-radius:999px;background:#e8f0f8;color:var(--accent);
+font-size:14px;text-decoration:none;font-weight:600}
+nav a:hover{background:#d7e6f5}
+main{max-width:920px;margin:22px auto 10px;padding:0 16px}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:26px 30px;margin-bottom:22px;box-shadow:0 2px 10px rgba(18,38,63,.05);overflow-wrap:anywhere}
+.edition-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.edition-head h2{font-size:23px;margin:0}
+.edition-tag{background:#e8f0f8;color:var(--accent);font-size:13px;font-weight:700;
+padding:3px 11px;border-radius:999px}
+.market{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 8px}
+.metric{background:#f6f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metric .name{font-size:12.5px;color:var(--muted);font-weight:600}
+.metric .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.metric .chg{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.down{color:var(--red)}
+.qqq-pos{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.qqq-pos span{background:#fdf6e9;border:1px solid #f0dfba;color:#7a5a14;border-radius:9px;
+padding:5px 12px;font-size:14px;font-weight:600}
+.qqq-pos span b{font-variant-numeric:tabular-nums}
+.market-note{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.cat{margin-top:26px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-head .bar{width:5px;height:22px;border-radius:3px}
+.cat-head h3{font-size:19px;margin:0}
+.cat-head .count{font-size:13px;color:var(--muted);background:#eef3f8;border-radius:999px;padding:1px 10px}
+.cat-policy .bar{background:var(--purple)}.cat-company .bar{background:var(--accent)}
+.cat-data .bar{background:var(--teal)}.cat-watch .bar{background:var(--navy)}
+.item{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;
+padding:15px 18px 13px;margin-bottom:12px;background:#fcfdfe}
+.item.lv1{border-left-color:var(--green)}.item.lv2{border-left-color:var(--amber)}
+.item.lv3{border-left-color:var(--gray)}.item.lvdata{border-left-color:var(--teal)}
+.item-head{display:flex;gap:9px;align-items:flex-start}
+.chip{flex:none;font-size:12.5px;font-weight:800;color:#fff;border-radius:7px;padding:2px 9px;margin-top:3px}
+.chip.lv1{background:var(--green)}.chip.lv2{background:var(--amber)}
+.chip.lv3{background:var(--gray)}.chip.lvdata{background:var(--teal)}
+.item-title{font-size:17.5px;font-weight:750;line-height:1.55}
+.impact{margin:8px 0 0;background:#f2f7fd;border-radius:9px;padding:8px 13px;
+font-size:15px;color:#274b73}
+.impact b{color:var(--accent)}
+.expand{margin:10px 0 2px;color:#33475e;font-size:15.5px}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);font-size:15.5px}
+.watch li:last-child{border-bottom:none}
+.watch li::before{content:"";position:absolute;left:6px;top:19px;width:8px;height:8px;
+border-radius:50%;background:var(--accent)}
+.watch b{color:var(--navy)}
+.ed-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px;
+box-shadow:0 2px 10px rgba(18,38,63,.05)}
+.ed-card:hover{border-color:#b9d2ea}
+.ed-card .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ed-card .date{font-size:20px;font-weight:800;color:var(--navy)}
+.ed-card .mkt{color:var(--muted);font-size:14px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.ed-card ul{list-style:none;margin:0;padding:0}
+.ed-card li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}
+.ed-card .more{color:var(--accent);font-weight:700;font-size:14px;margin-top:10px}
+.ledger h3{font-size:18px;margin:22px 0 8px}
+.table-wrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--navy);white-space:nowrap}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--navy)}
+tr:last-child td{border-bottom:none}
+.note{color:var(--muted);font-size:13.5px}
+.legacy .badge{background:#eef3f8;border-radius:7px;padding:5px 11px;font-size:13px;
+color:var(--accent);font-weight:700;display:inline-block;margin-bottom:8px}
+.legacy h2{font-size:22px;line-height:1.45}.legacy h3{font-size:18px;margin-top:24px}
+.legacy p{margin:10px 0}.legacy .bullet{padding-left:8px}
+a{color:var(--accent);text-underline-offset:3px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:12.5px}
+@media(max-width:700px){body{font-size:16px}header h1{font-size:24px}
+article,.panel{padding:20px 16px}.market{grid-template-columns:repeat(2,1fr)}
+.metric .val{font-size:19px}.item-title{font-size:16.5px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1><a href="index.html">全球 AI 产业与投资简报</a></h1>
+<p>追踪 AI 改变世界的速度与规模 · 双聚合源交叉验证 · 行业台账</p>
+<span class="latest">最新一期：2026-12-29 每日轻刊</span></div></header>
+<nav><div class="wrap"><a href="index.html">全部期次</a><a href="ledger.html">行业台账</a></div></nav>
+<main>
+<article><div class="edition-head"><h2>2026-12-29 每日轻刊</h2><span class="edition-tag">每日轻刊</span></div><div class="market"><div class="metric"><div class="name">S&P 500</div><div class="val">7,393.40</div><div class="chg down">▼ -0.34%</div></div><div class="metric"><div class="name">Nasdaq</div><div class="val">24,936.33</div><div class="chg down">▼ -0.61%</div></div><div class="metric"><div class="name">Dow</div><div class="val">50,455.94</div><div class="chg down">▼ -0.05%</div></div><div class="metric"><div class="name">QQQ</div><div class="val">674.72</div><div class="chg down">▼ -0.58%</div></div></div><div class="qqq-pos"><span>QQQ 距历史高点 759.66：<b>-11.18%</b></span><span>距阶段低点 608.45：<b>+10.89%</b></span></div><p class="market-note">10年期美债收益率约5.06%，科技与芯片股领跌。</p><section class="cat cat-policy"><div class="cat-head"><span class="bar"></span><h3>政策动态</h3><span class="count">3 条</span></div><div class="item lv2"><div class="item-head"><span class="chip lv2">二级</span><div class="item-title">美国出口管制现代化法案即将成法，Blackwell对华销售被法律锁死</div></div><p class="impact"><b>影响：</b>供给管制从行政裁量变为成文法，谈判桌上拿不掉。</p><p class="expand">法案S.6088于12月20日参议院一致通过、21日众议院331比0通过；特朗普12月27日宣布不签署也不否决，法案将于2027年1月1日至2日自动成法（生效日各来源说法不一）。最高档芯片（覆盖Blackwell）对中国等受关注国家强制拒绝许可，阈值冻结18个月；H200档仍可申请，但须提前15天通知国会、对华出货不超过对美50%；远程/云端使用美国芯片须许可，商务部60天内出细则；违规罚款升至每起120万美元或交易额4倍。北京称将反制，稀土限制在考虑之列。来源：Hogan Lovells、Reuters、AP，经原文核实。</p></div><div class="item lv1"><div class="item-head"><span class="chip lv1">一级</span><div class="item-title">新加坡起诉Megaspeed非法转运英伟达服务器</div></div><p class="impact"><b>影响：</b>东南亚转运通道进入刑事追诉阶段。</p><p class="expand">新加坡检方12月28日以两项「犯罪收益」罪名起诉Megaspeed，指其2024年1至5月与Aperia合谋转运576台含H800芯片的服务器（合计约1.62亿美元）至Superphi，案件延至2027年2月22日再审；全案已起诉5名个人和7家公司。美国12月已起诉三人涉嫌为Megaspeed向中国转移约25亿美元服务器，Megaspeed未在美国被起诉，英伟达未被指控。来源：The Future Cut（12月28日刊）、Techmeme/NYT交叉，Reuters核实。</p></div><div class="item lv1"><div class="item-head"><span class="chip lv1">一级</span><div class="item-title">中国人工智能法草案提请全国人大常委会一审</div></div><p class="impact"><b>影响：</b>中国AI治理进入成文法程序，文本尚未公布。</p><p class="expand">12月28日，《人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议，草案共6章81条，涵盖发展促进、治理、国际合作与法律责任，设国家AI协调机制和分级分类监管。会议12月31日闭幕；按立法法一般经三次审议后表决，草案全文、罚则和关键定义均未公布。来源：The Future Cut、新华社交叉验证。</p></div></section><section class="cat cat-company"><div class="cat-head"><span class="bar"></span><h3>公司动态</h3><span class="count">3 条</span></div><div class="item lv1"><div class="item-head"><span class="chip lv1">一级</span><div class="item-title">Google两款Gemini 4模型代码圣诞期间被盗，FBI介入</div></div><p class="impact"><b>影响：</b>头部实验室首次公开确认模型代码失窃。</p><p class="expand">Alphabet 12月29日提交SEC 8-K：攻击者12月24至25日利用员工凭证漏洞进入独立云端测试环境，复制了Gemini 4 Hydrogen与Carbon的代码。Google称未发现客户/训练数据被访问或模型被篡改，未发布模型未受影响；是否包含权重未披露。Reuters称专家视其为头部AI公司首例公开确认的代码盗窃。来源：Techmeme/FT、Alphabet 8-K、Reuters交叉验证。</p></div><div class="item lv1"><div class="item-head"><span class="chip lv1">一级</span><div class="item-title">Anthropic关闭Claude Desktop隐藏设备检测模块</div></div><p class="impact"><b>影响：</b>企业信任议题升温。</p><p class="expand">Anthropic停用Claude Desktop中代号Umber Finch的实验性设备检查模块；独立逆向分析称其可收集37个设备字段并绑定Secure Enclave密钥，但不像间谍软件。Anthropic称测试用于打击账号农场和未授权转售，未读取对话，现已关闭。量子位同日亦报道其信任争议。来源：The Future Cut、Techmeme交叉，量子位补中国侧。</p></div><div class="item lv3"><div class="item-head"><span class="chip lv3">三级</span><div class="item-title">Anthropic将Opus 5.6 API数据默认保留30天，引发部分企业反弹（单源）。</div></div><p class="expand">The Information报道，Anthropic此前广泛提供Opus零数据保留，现改为默认保留API使用数据30天，部分企业客户不满。来源：Techmeme/The Information，单源未交叉。</p></div></section><section class="cat cat-data"><div class="cat-head"><span class="bar"></span><h3>数据动态</h3><span class="count">1 条</span></div><div class="item lvdata"><div class="item-head"><span class="chip lvdata">数据</span><div class="item-title">行业台账基线今日建立：14家公司56个数字填实51个，四大云厂商2026年capex指引合计约7,200–7,400亿美元。</div></div><p class="expand">台账按实际投入、实际收入、拟定投入、拟定收入四类，分阵营分公司记录，每数标注来源与日期。待补5格：OpenAI实际投入、苹果实际与拟定收入、软银实际与拟定收入（均因公司不披露）。行业四总数不能简单相加——OpenAI约7,500亿美元、Anthropic约9,009亿美元的算力承诺，正是云厂商backlog的来源，买卖双方是同一笔钱的两面；唯一可加总的是四大云厂商2026年capex指引（亚马逊约2,200、Alphabet 1,950–2,050、微软约1,700、Meta 1,350–1,450）。今日无新财报数字入账，下一个更新点是1月财报季。台账全文见 ledger.md。</p></div></section><section class="cat cat-watch"><div class="cat-head"><span class="bar"></span><h3>重点关注</h3></div><ul class="watch"><li><b>2027年1月1日至2日：</b>出口管制现代化法案成法生效；商务部远程访问许可细则60天内出台。</li><li><b>12月31日：</b>全国人大常委会会议闭幕，看人工智能法草案是否公布征求意见。</li><li><b>财报（预计日期）：</b>台积电1月14日、微软与Meta 1月27日、苹果1月28日、Alphabet 2月3日、亚马逊2月4日——capex指引与云增速是台账更新点。</li><li><b>2027年2月9日：</b>众议院能源与商务委员会AI安全听证，Amodei、Pichai、Zuckerberg、Altman、Musk已同意出席（Techmeme/NYT）。</li><li><b>2027年2月22日：</b>Megaspeed案新加坡再审。</li></ul></section><p class="market-note">内容仅供产业研究参考，不构成投资建议。</p></article>
+</main>
+<footer>来源随正文标注 · 内容仅供产业研究参考，不构成投资建议</footer>
+</body></html>
