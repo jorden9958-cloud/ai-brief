@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-31 每周综合｜全球 AI 产业与投资简报</title>
+<meta name="description" content="追踪 AI 改变世界的速度与规模：每日轻刊、每周综合、行业台账。">
+<style>
+:root{color-scheme:light;--ink:#16283c;--muted:#5d7186;--bg:#eef2f6;--card:#fff;--line:#dde6ee;
+--navy:#12263f;--accent:#1d5fb8;--green:#0e7c4a;--red:#c0392b;--amber:#b7791f;--gray:#71879c;
+--purple:#6c3fb5;--teal:#0e7c86}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+header{background:linear-gradient(135deg,#0d1f33,#1d4a7a);color:#fff;padding:32px 20px 24px}
+header .wrap{max-width:920px;margin:auto}
+header h1{font-size:29px;margin:0 0 6px;letter-spacing:.5px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#b9d2ea;font-size:14.5px}
+header .latest{display:inline-block;margin-top:13px;background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:13.5px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);padding:10px 16px}
+nav .wrap{max-width:920px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{padding:5px 13px;border-radius:999px;background:#e8f0f8;color:var(--accent);
+font-size:14px;text-decoration:none;font-weight:600}
+nav a:hover{background:#d7e6f5}
+main{max-width:920px;margin:22px auto 10px;padding:0 16px}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:26px 30px;margin-bottom:22px;box-shadow:0 2px 10px rgba(18,38,63,.05);overflow-wrap:anywhere}
+.edition-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.edition-head h2{font-size:23px;margin:0}
+.edition-tag{background:#e8f0f8;color:var(--accent);font-size:13px;font-weight:700;
+padding:3px 11px;border-radius:999px}
+.market{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 8px}
+.metric{background:#f6f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metric .name{font-size:12.5px;color:var(--muted);font-weight:600}
+.metric .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.metric .chg{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.down{color:var(--red)}
+.qqq-pos{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.qqq-pos span{background:#fdf6e9;border:1px solid #f0dfba;color:#7a5a14;border-radius:9px;
+padding:5px 12px;font-size:14px;font-weight:600}
+.qqq-pos span b{font-variant-numeric:tabular-nums}
+.market-note{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.cat{margin-top:26px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-head .bar{width:5px;height:22px;border-radius:3px}
+.cat-head h3{font-size:19px;margin:0}
+.cat-head .count{font-size:13px;color:var(--muted);background:#eef3f8;border-radius:999px;padding:1px 10px}
+.cat-policy .bar{background:var(--purple)}.cat-company .bar{background:var(--accent)}
+.cat-data .bar{background:var(--teal)}.cat-watch .bar{background:var(--navy)}
+.item{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;
+padding:15px 18px 13px;margin-bottom:12px;background:#fcfdfe}
+.item.lv1{border-left-color:var(--green)}.item.lv2{border-left-color:var(--amber)}
+.item.lv3{border-left-color:var(--gray)}.item.lvdata{border-left-color:var(--teal)}
+.item-head{display:flex;gap:9px;align-items:flex-start}
+.chip{flex:none;font-size:12.5px;font-weight:800;color:#fff;border-radius:7px;padding:2px 9px;margin-top:3px}
+.chip.lv1{background:var(--green)}.chip.lv2{background:var(--amber)}
+.chip.lv3{background:var(--gray)}.chip.lvdata{background:var(--teal)}
+.item-title{font-size:17.5px;font-weight:750;line-height:1.55}
+.impact{margin:8px 0 0;background:#f2f7fd;border-radius:9px;padding:8px 13px;
+font-size:15px;color:#274b73}
+.impact b{color:var(--accent)}
+.expand{margin:10px 0 2px;color:#33475e;font-size:15.5px}
+.dcard{border-left-color:var(--teal);background:#fbfefd}
+.dcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.dcard-who{font-size:13px;color:var(--muted);font-weight:600}
+.dcard-num{font-size:34px;font-weight:800;line-height:1.15;color:var(--navy);font-variant-numeric:tabular-nums}
+.dcard-num small{font-size:16px;font-weight:650;color:var(--muted)}
+.dcard-sub{font-size:13.5px;color:var(--muted)}
+.dcard-cmp{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.dbar{height:10px;border-radius:5px;background:#d9f2ec;margin-top:4px;position:relative;overflow:hidden}
+.dbar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:5px}
+.dbar-lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:3px}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);font-size:15.5px}
+.watch li:last-child{border-bottom:none}
+.watch li::before{content:"";position:absolute;left:6px;top:19px;width:8px;height:8px;
+border-radius:50%;background:var(--accent)}
+.watch b{color:var(--navy)}
+.ed-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px;
+box-shadow:0 2px 10px rgba(18,38,63,.05)}
+.ed-card:hover{border-color:#b9d2ea}
+.ed-card .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ed-card .date{font-size:20px;font-weight:800;color:var(--navy)}
+.ed-card .mkt{color:var(--muted);font-size:14px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.ed-card ul{list-style:none;margin:0;padding:0}
+.ed-card li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}
+.ed-card .more{color:var(--accent);font-weight:700;font-size:14px;margin-top:10px}
+.ledger h3{font-size:18px;margin:22px 0 8px}
+.table-wrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--navy);white-space:nowrap}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--navy)}
+tr:last-child td{border-bottom:none}
+.note{color:var(--muted);font-size:13.5px}
+.legacy .badge{background:#eef3f8;border-radius:7px;padding:5px 11px;font-size:13px;
+color:var(--accent);font-weight:700;display:inline-block;margin-bottom:8px}
+.legacy h2{font-size:22px;line-height:1.45}.legacy h3{font-size:18px;margin-top:24px}
+.legacy p{margin:10px 0}.legacy .bullet{padding-left:8px}
+a{color:var(--accent);text-underline-offset:3px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:12.5px}
+@media(max-width:700px){body{font-size:16px}header h1{font-size:24px}
+article,.panel{padding:20px 16px}.market{grid-template-columns:repeat(2,1fr)}
+.metric .val{font-size:19px}.item-title{font-size:16.5px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1><a href="index.html">全球 AI 产业与投资简报</a></h1>
+<p>追踪 AI 改变世界的速度与规模 · 双聚合源交叉验证 · 行业台账</p>
+<span class="latest">最新一期：2026-12-31 每周综合</span></div></header>
+<nav><div class="wrap"><a href="index.html">全部期次</a><a href="ledger.html">行业台账</a></div></nav>
+<main>
+<article><div class="edition-head"><h2>2026-12-31 每周综合</h2><span class="edition-tag">每周综合</span></div><div class="market"><div class="metric"><div class="name">S&P 500</div><div class="val">7,266.93</div><div class="chg down">▼ -0.88%</div></div><div class="metric"><div class="name">Nasdaq</div><div class="val">24,499.64</div><div class="chg down">▼ -0.93%</div></div><div class="metric"><div class="name">Dow</div><div class="val">49,515.09</div><div class="chg down">▼ -0.90%</div></div><div class="metric"><div class="name">QQQ</div><div class="val">662.52</div><div class="chg down">▼ -1.06%</div></div></div><div class="qqq-pos"><span>QQQ 距历史高点 759.66：<b>-12.79%</b></span><span>距阶段低点 608.45：<b>+8.89%</b></span></div><p class="market-note">2026年最后一个交易日三大指数四连跌，Reuters称AI担忧与利率上升共同压制估值，1月1日休市。</p><section class="cat cat-policy"><div class="cat-head"><span class="bar"></span><h3>本周结论</h3></div><p class="expand">本周结论：逻辑不变——投入端继续扩张、管制继续收紧，但回报兑现没有新证据，股价先为估值买单。capex链条本周新增甲骨文157亿美元供应商融资、Xcel Energy为未具名超大规模客户配套约80亿美元电力投资；供给管制由行政裁量走向成文法，出口管制现代化法案将于2027年1月1日自动成法。反面是：本周没有新的AI收入或云增速数据证明投入回报，Google与Anthropic相继曝出入侵事件，QQQ收在662.52、距历史高点-12.79%。对QQQ而言，产业逻辑未被证伪，但验证点全部压到1月财报季的capex指引与云收入。注：The Future Cut无12月31日刊，本期以其12月30日刊与Techmeme当日头条交叉。</p></section><section class="cat cat-company"><div class="cat-head"><span class="bar"></span><h3>四条线</h3></div><p class="expand">capex链条：扩张未停，且资金来源在变宽。甲骨文将向博通借至多157亿美元购买OpenAI自研Jalapeño芯片（The Information 12月29日、甲骨文10-Q），供应商融资成为新资金层；Xcel Energy 12月31日披露与未具名超大规模客户签20年供电协议，配套新增资本投入约80亿美元、约4.4GW新发电容量，2027年申请监管批准（Reuters，Techmeme收录）；SK海力士将以69.4亿美元向ASML采购光刻设备至2028年底。Google预计2027年自研AI芯片产量追平英伟达、Meta拟租其大部分TPU产能（Reuters 12月30日），客户自研开始分流英伟达订单，但总投入没有收缩迹象。</p><p class="expand">回报兑现：本周无新证据。14家公司没有新财报，台账实际收入一栏本周无更新；唯一相关信号是需求侧的合同与融资（甲骨文—博通—OpenAI、Xcel供电协议），证明客户仍在锁产能，但不证明终端收入能覆盖投入。下一个验证点是1月财报季：台积电1月14日、微软与Meta 1月27日、苹果1月28日（预计日期），看云增速与2027年capex指引是否同步上调。</p><p class="expand">供给管制：本周明显收紧，且从政策变法律。出口管制现代化法案在特朗普拒绝签署后将于2027年1月1日自动成法，Blackwell等最高档芯片对华禁售、出口芯片须具位置验证，H200许可与远程访问细则待商务部出台（The Future Cut 12月30日刊，与Reuters、AP交叉）。新加坡起诉Megaspeed非法转运英伟达服务器（12月28日），东南亚转运通道进入刑事追诉。中国《人工智能法（草案）》12月28日提请全国人大常委会一审，6章81条、全文未公布，会议12月31日闭幕。</p><p class="expand">估值利率：本周是四条线里唯一走弱的一条。三大指数连跌四日，QQQ从12月29日的674.72跌到662.52，距历史高点759.66为-12.79%、距阶段低点608.45为+8.89%；Reuters将年末跌势归因于AI担忧与美债收益率上升。本周没有新的利率决议或通胀数据，跌势更多是年末对AI投入回报的再定价，而非基本面新信息。</p></section><section class="cat cat-data"><div class="cat-head"><span class="bar"></span><h3>台账全表</h3></div><p class="expand">单位：亿美元。本周台账无新数字入账（甲骨文157亿美元供应商融资已于12月30日入账）；四类总数不可简单相加，OpenAI约7,500亿与Anthropic约9,009亿美元算力承诺正是云厂商backlog来源。可加总子集：四大云厂商2026年capex指引合计约7,200–7,400亿美元。</p><div class="table-wrap"><table><tr><th>公司</th><th>实际投入</th><th>实际收入</th><th>拟定投入</th><th>拟定收入</th></tr><tr><td>Microsoft（微软阵营）</td><td>Q1 capex 452（含融资租赁74）</td><td>Azure Q1 331.65（+48%）</td><td>2026日历年capex约1,700；租赁承诺3,646</td><td>商业RPO 6,770（+73%）</td></tr><tr><td>OpenAI（微软阵营）</td><td>待补（未披露；2026现金消耗约450，非capex）</td><td>2026年约350；11月底年化约500</td><td>至2030年算力支出约7,500</td><td>2027年收入目标约1,050</td></tr><tr><td>Alphabet/Google（谷歌阵营）</td><td>Q3 capex 514（前三季约1,320）</td><td>Google Cloud Q3 307（+103%）</td><td>2026全年capex指引1,950–2,050</td><td>Cloud backlog 5,608</td></tr><tr><td>Anthropic（谷歌阵营）</td><td>前三季算力费用188.1（费用口径）</td><td>Q3 169.6；10月底年化约810</td><td>采购承诺与租赁合计约9,009</td><td>已签合同收入约138</td></tr><tr><td>Amazon</td><td>Q3现金capex 759（前三季1,722）</td><td>AWS Q3 460（+39.3%）</td><td>2026全年现金capex约2,200</td><td>AWS backlog 5,780</td></tr><tr><td>Meta</td><td>Q3 capex 349.1</td><td>无AI单列；Advantage+年化&gt;750（代理）</td><td>2026全年capex指引1,350–1,450</td><td>Q4总收入指引730–760（非AI）</td></tr><tr><td>Apple</td><td>FY26 capex约90；研发458</td><td>待补（不披露AI收入）</td><td>美国制造四年承诺6,000（非纯AI）</td><td>待补</td></tr><tr><td>NVIDIA</td><td>Q3购置PP&amp;E 44.22</td><td>数据中心Q3 1,076（+110%）</td><td>未来承诺合计约5,180</td><td>Q4总收入指引1,300±3%</td></tr><tr><td>AMD</td><td>Q3 capex 6.48</td><td>数据中心Q3 85.5（+97%）</td><td>云兜底62、租赁133、担保85等</td><td>Q4总收入指引约170；Meta 6GW约600/5年</td></tr><tr><td>Broadcom</td><td>Q4 capex 9.45（FY26约20）</td><td>AI半导体Q4 223（+245%）</td><td>Q1 FY27 capex指引14；残值担保敞口约500</td><td>backlog约1,860；FY27 AI收入指引1,250</td></tr><tr><td>TSMC台积电</td><td>Q3 capex 138.4（前三季406.4）</td><td>HPC占68%，推算约318</td><td>2026资本预算600–640</td><td>Q4总收入指引523–543</td></tr><tr><td>Oracle甲骨文</td><td>Q2 capex 308.2</td><td>OCI Q2 100（+146%）</td><td>FY27 capex指引900–950；博通融资额度至多157</td><td>RPO 6,380</td></tr><tr><td>CoreWeave</td><td>Q3 capex 145（现金94.41）</td><td>Q3 36.61（+168%）</td><td>2026全年capex指引370–390</td><td>backlog约1,325</td></tr><tr><td>SoftBank软银</td><td>累计投入OpenAI约646（持股约13%）</td><td>待补</td><td>Stargate 5,000/10GW（非独家capex）</td><td>待补</td></tr></table></div></section><section class="cat cat-watch"><div class="cat-head"><span class="bar"></span><h3>下周关注</h3></div><ul class="watch"><li><b>2027年1月1日：</b>出口管制现代化法案自动成法；美股休市，1月4日恢复交易。</li><li><b>1月上旬：</b>商务部H200许可与远程访问细则动向；中国人工智能法草案是否公布征求意见。</li><li><b>财报（预计日期）：</b>台积电1月14日、微软与Meta 1月27日、苹果1月28日、Alphabet 2月3日、亚马逊2月4日。</li><li><b>2027年2月9日：</b>众议院能源与商务委员会AI安全听证，Amodei、Pichai、Zuckerberg、Altman、Musk出席。</li><li><b>2027年2月22日：</b>Megaspeed案新加坡再审。</li></ul></section><p class="market-note">内容仅供产业研究参考，不构成投资建议。</p></article>
+</main>
+<footer>来源随正文标注 · 内容仅供产业研究参考，不构成投资建议</footer>
+</body></html>
